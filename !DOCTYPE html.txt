@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O Ciclo de 40: Simbolismo e Inteligência Espiritual</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-sand: #F5F1E8;
+            --text-dark: #2C241B;
+            --accent-gold: #C5A059;
+            --soft-brown: #8D7B68;
+            --white-soft: #FCFAF7;
+        }
+
+        body {
+            background-color: var(--bg-sand);
+            color: var(--text-dark);
+            font-family: 'Lato', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3, .sacred-font {
+            font-family: 'Cinzel', serif;
+        }
+
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .card-shadow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin: auto;
+            height: 350px;
+        }
+
+        .tab-active {
+            border-bottom: 2px solid var(--accent-gold);
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
+        .tab-inactive {
+            color: var(--soft-brown);
+            border-bottom: 2px solid transparent;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .ai-glow {
+            box-shadow: 0 0 15px rgba(197, 160, 89, 0.3);
+            border: 1px solid rgba(197, 160, 89, 0.4);
+        }
+
+        .loading-dots:after {
+            content: '.';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60% { content: '...'; }
+            80%, 100% { content: ''; }
+        }
+    </style>
+    <!-- Application Structure Plan:
+         1. Hero & Intro: Conceptual baseline.
+         2. Comparative Study: Static database of religious symbolism.
+         3. Analysis (Radar Chart): Data-driven visualization of symbolism.
+         4. AI Oracle (NEW): Interactive Gemini-powered chat for deep insights.
+         5. AI Project Planner (ENHANCED): Uses Gemini to generate custom 40-day tasks.
+         6. Daily Reflection Tool (NEW): Generates prompts for specific days of the cycle.
+    -->
+    <!-- Visualization & Content Choices:
+         - Radar Chart for cross-tradition comparison.
+         - AI Integrations with Gemini 2.5 Flash for high-speed symbolic processing.
+         - Responsive Tailwind grid for data density.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <header class="w-full bg-[#FCFAF7] border-b border-[#E5E0D8] py-6 sticky top-0 z-50">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="text-3xl text-[#C5A059]">✦</span>
+                <h1 class="text-xl md:text-2xl font-bold text-[#2C241B]">Ciclo de 40 ✨</h1>
+            </div>
+            <nav class="hidden md:flex gap-6 text-sm font-medium text-[#8D7B68]">
+                <a href="#traditions" class="hover:text-[#C5A059]">Tradições</a>
+                <a href="#analysis" class="hover:text-[#C5A059]">Análise</a>
+                <a href="#oracle" class="hover:text-[#C5A059] font-bold text-[#C5A059]">Oráculo ✨</a>
+                <a href="#application" class="hover:text-[#C5A059]">Prática</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-4 py-8 max-w-5xl">
+
+        <!-- Intro Section -->
+        <section id="intro" class="mb-16 text-center fade-in">
+            <h2 class="text-4xl md:text-5xl font-bold mb-6 sacred-font text-[#2C241B]">Transformação Além do Tempo</h2>
+            <p class="text-lg text-[#5A4D3F] max-w-3xl mx-auto leading-relaxed">
+                O número 40 é o compasso da mudança. Agora, unimos a sabedoria ancestral das eras à inteligência artificial para guiar sua jornada de quarenta dias rumo ao novo "eu".
+            </p>
+        </section>
+
+        <!-- Comparative Theology Section -->
+        <section id="traditions" class="mb-16 scroll-mt-24">
+            <div class="mb-8 border-l-4 border-[#C5A059] pl-4">
+                <h3 class="text-2xl font-bold sacred-font mb-2">As Vozes da História</h3>
+                <div class="flex flex-wrap border-b border-[#E5E0D8] mt-4 gap-4">
+                    <button onclick="showReligion('judaism')" id="tab-judaism" class="tab-active pb-2 px-2 transition-all">Judaísmo</button>
+                    <button onclick="showReligion('christianity')" id="tab-christianity" class="tab-inactive pb-2 px-2 transition-all">Cristianismo</button>
+                    <button onclick="showReligion('islam')" id="tab-islam" class="tab-inactive pb-2 px-2 transition-all">Islamismo</button>
+                    <button onclick="showReligion('hinduism')" id="tab-hinduism" class="tab-inactive pb-2 px-2 transition-all">Hinduísmo</button>
+                    <button onclick="showReligion('buddhism')" id="tab-buddhism" class="tab-inactive pb-2 px-2 transition-all">Oriente</button>
+                </div>
+            </div>
+
+            <div id="religion-content" class="bg-white p-6 md:p-8 rounded-lg card-shadow min-h-[300px]">
+                <!-- Injected via JS -->
+            </div>
+        </section>
+
+        <!-- AI Oracle Section -->
+        <section id="oracle" class="mb-16 scroll-mt-24">
+            <div class="bg-white rounded-xl p-8 card-shadow ai-glow border-l-8 border-[#C5A059]">
+                <div class="flex items-center gap-3 mb-6">
+                    <span class="text-3xl">✨</span>
+                    <h3 class="text-2xl font-bold sacred-font">Oráculo de Simbolismo</h3>
+                </div>
+                <p class="text-[#5A4D3F] mb-6 italic">Pergunte ao Oráculo sobre qualquer aspecto místico do número 40 ou como este ciclo se aplica a um dilema pessoal.</p>
+                
+                <div id="oracle-chat" class="bg-[#F9F7F2] rounded-lg p-4 h-64 overflow-y-auto mb-4 border border-[#E5E0D8] text-sm">
+                    <div class="text-[#8D7B68] mb-2 italic text-center">Inicie uma conversa com a inteligência do ciclo...</div>
+                </div>
+
+                <div class="flex gap-2">
+                    <input type="text" id="oracleInput" placeholder="Ex: Por que 40 dias para quebrar um hábito?" class="flex-grow bg-white border border-[#E5E0D8] rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-[#C5A059]">
+                    <button onclick="askOracle()" id="oracleBtn" class="bg-[#2C241B] text-[#C5A059] font-bold px-6 rounded-lg hover:bg-black transition-all">
+                        Consultar ✨
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Chart Section -->
+        <section id="analysis" class="mb-16 scroll-mt-24">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="bg-white p-4 rounded-lg card-shadow">
+                    <div class="chart-container">
+                        <canvas id="thematicChart"></canvas>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold sacred-font mb-4">Arquétipos de 40</h3>
+                    <p class="text-[#5A4D3F] mb-4">A distribuição simbólica revela que 40 é o equilíbrio perfeito entre a severidade do teste e a glória da revelação.</p>
+                    <div id="daily-prompt-box" class="bg-[#C5A059] bg-opacity-10 p-4 rounded-lg border border-[#C5A059]">
+                        <h4 class="font-bold text-[#2C241B] mb-2">Insight para o Dia ✨</h4>
+                        <div class="flex gap-2 mb-3">
+                            <input type="number" id="daySelect" min="1" max="40" value="1" class="w-16 p-2 rounded bg-white border border-[#C5A059]">
+                            <button onclick="getDailyReflection()" class="bg-[#C5A059] text-white px-4 py-2 rounded text-sm font-bold">Gerar ✨</button>
+                        </div>
+                        <div id="daily-content" class="text-sm italic text-[#5A4D3F]">Escolha um dia do seu ciclo para receber uma orientação baseada no simbolismo histórico.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Application Section -->
+        <section id="application" class="mb-20 scroll-mt-24">
+            <div class="bg-[#2C241B] text-[#F5F1E8] rounded-xl p-8 md:p-12 shadow-2xl relative overflow-hidden">
+                <div class="relative z-10">
+                    <h2 class="text-3xl font-bold sacred-font mb-4 text-[#C5A059]">Roteiro de 40 Dias Inteligente ✨</h2>
+                    <p class="mb-8 max-w-2xl text-gray-300">Diga-nos o que você deseja alcançar. Nossa IA criará uma jornada de 40 dias dividida em três atos arquetípicos, personalizada para o seu objetivo.</p>
+
+                    <div class="grid lg:grid-cols-3 gap-8">
+                        <div class="lg:col-span-1 space-y-4">
+                            <input type="text" id="projectInput" placeholder="Ex: Dominar a ansiedade, Escrever código..." class="w-full bg-[#3E3429] border border-[#5A4D3F] text-white rounded p-3 focus:outline-none">
+                            <button onclick="generateAIPlan()" id="planBtn" class="w-full bg-[#C5A059] text-[#2C241B] font-bold py-3 rounded shadow-lg">
+                                Criar Plano com IA ✨
+                            </button>
+                        </div>
+
+                        <div class="lg:col-span-2 bg-[#F5F1E8] text-[#2C241B] rounded-lg p-6 min-h-[300px]" id="planResult">
+                            <div id="planLoading" class="hidden h-full flex items-center justify-center">
+                                <span class="text-lg font-bold loading-dots">Tecendo o destino</span>
+                            </div>
+                            <div id="planContent">
+                                <div class="text-center py-10 opacity-50">Seu plano aparecerá aqui...</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-[#2C241B] text-[#8D7B68] py-8 border-t border-[#3E3429]">
+        <div class="container mx-auto px-4 text-center">
+            <p class="sacred-font text-[#C5A059] mb-2">O Ciclo se Fecha e Recomeça</p>
+            <p class="text-xs opacity-50">&copy; 2025 Ciclo de 40. Inteligência Ancestral & Artificial.</p>
+        </div>
+    </footer>
+
+    <script>
+        const apiKey = ""; // API Key fornecida pelo ambiente
+
+        // --- RELIGIONS DATA ---
+        const religionsData = {
+            judaism: {
+                title: "Judaísmo",
+                subtitle: "Renovação e Revelação",
+                icon: "✡️",
+                points: ["O Dilúvio: 40 dias para limpar o mundo.", "Sinai: 40 dias de Moisés para receber a Lei.", "Gematria: Mem = 40 (Água/Ventre)."],
+                quote: "O mundo é recriado através do tempo."
+            },
+            christianity: {
+                title: "Cristianismo",
+                subtitle: "Provação e Preparação",
+                icon: "✝️",
+                points: ["Deserto: Jesus jejuou 40 dias.", "Quaresma: Preparação cíclica.", "Ascensão: 40 dias pós-ressurreição."],
+                quote: "No silêncio do deserto, a voz fala."
+            },
+            islam: {
+                title: "Islamismo",
+                subtitle: "Maturidade e Completude",
+                icon: "☪️",
+                points: ["Maturidade: Revelação aos 40 anos.", "Adão: 40 dias de fermentação do barro.", "Chilla: Retiro espiritual de 40 dias."],
+                quote: "Aos quarenta, a alma encontra seu centro."
+            },
+            hinduism: {
+                title: "Hinduísmo",
+                subtitle: "Disciplina Cíclica",
+                icon: "🕉️",
+                points: ["Chalisa: 40 versos de poder.", "Mandala Vratam: 41 dias de austeridade.", "Repetição: A disciplina que molda o karma."],
+                quote: "A constância é o caminho da devoção."
+            },
+            buddhism: {
+                title: "Tradições Orientais",
+                subtitle: "Transição e Yakudoshi",
+                icon: "☸️",
+                points: ["Vassa: Retiros monásticos.", "Yakudoshi: Idade crítica no Xintoísmo.", "Vacuidade: Ciclos de purificação mental."],
+                quote: "Persistir é o segredo da iluminação."
+            }
+        };
+
+        // --- UTILS: GEMINI API WITH BACKOFF ---
+        async function callGemini(prompt, systemInstruction = "") {
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                systemInstruction: systemInstruction ? { parts: [{ text: systemInstruction }] } : undefined
+            };
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    const data = await response.json();
+                    if (data.candidates && data.candidates[0].content.parts[0].text) {
+                        return data.candidates[0].content.parts[0].text;
+                    }
+                    throw new Error("Resposta inválida do Gemini");
+                } catch (error) {
+                    if (i === 4) throw error;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // --- AI FEATURES ---
+
+        // 1. Ask Oracle
+        async function askOracle() {
+            const input = document.getElementById('oracleInput');
+            const chat = document.getElementById('oracle-chat');
+            const btn = document.getElementById('oracleBtn');
+            const query = input.value.trim();
+
+            if (!query) return;
+
+            const userMsg = document.createElement('div');
+            userMsg.className = 'mb-2 text-right';
+            userMsg.innerHTML = `<span class="bg-[#E5E0D8] p-2 rounded-lg inline-block">Você: ${query}</span>`;
+            chat.appendChild(userMsg);
+            input.value = "";
+            chat.scrollTop = chat.scrollHeight;
+
+            btn.disabled = true;
+            btn.innerHTML = "Meditando...";
+
+            try {
+                const system = "Você é o 'Oráculo do Ciclo de 40'. Sua base de conhecimento são as tradições mundiais (Cristianismo, Judaísmo, Islamismo, etc) e o simbolismo do número 40. Responda de forma poética, profunda e instrutiva em Português. Use metáforas sobre deserto, chuva, gestação e tempo.";
+                const response = await callGemini(query, system);
+                
+                const aiMsg = document.createElement('div');
+                aiMsg.className = 'mb-4 text-left';
+                aiMsg.innerHTML = `<div class="bg-white border border-[#C5A059] p-3 rounded-lg shadow-sm"><strong>Oráculo ✨:</strong> ${response}</div>`;
+                chat.appendChild(aiMsg);
+            } catch (e) {
+                const errorMsg = document.createElement('div');
+                errorMsg.className = 'text-red-500 text-xs italic';
+                errorMsg.textContent = "A conexão com o éter falhou. Tente novamente.";
+                chat.appendChild(errorMsg);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = "Consultar ✨";
+                chat.scrollTop = chat.scrollHeight;
+            }
+        }
+
+        // 2. Generate Daily Reflection
+        async function getDailyReflection() {
+            const day = document.getElementById('daySelect').value;
+            const content = document.getElementById('daily-content');
+            
+            content.innerHTML = `<span class="loading-dots">Consultando estrelas</span>`;
+
+            try {
+                const prompt = `Gere uma reflexão mística curta (máximo 3 frases) e um mantra de uma frase para o dia ${day} de um ciclo de transformação de 40 dias. Relacione com o simbolismo de purificação ou provação. Idioma: Português.`;
+                const response = await callGemini(prompt, "Você é um guia espiritual versado em simbolismo numérico.");
+                content.innerHTML = response.replace(/\n/g, '<br>');
+            } catch (e) {
+                content.innerText = "Erro ao buscar insight.";
+            }
+        }
+
+        // 3. Generate AI Plan
+        async function generateAIPlan() {
+            const input = document.getElementById('projectInput').value.trim();
+            const content = document.getElementById('planContent');
+            const loading = document.getElementById('planLoading');
+            const btn = document.getElementById('planBtn');
+
+            if (!input) return;
+
+            content.classList.add('hidden');
+            loading.classList.remove('hidden');
+            btn.disabled = true;
+
+            try {
+                const prompt = `Crie um plano de 40 dias para o projeto: "${input}". Divida em: Ato 1 (Dias 1-10: Deserto/Resistência), Ato 2 (Dias 11-30: Peregrinação/Moldagem) e Ato 3 (Dias 31-40: Revelação/Ascensão). Para cada ato, dê uma tarefa simbólica específica e um foco mental. Retorne em formato HTML limpo (usando tags h4, p e strong). Idioma: Português.`;
+                const response = await callGemini(prompt, "Você é um arquiteto de hábitos e mestre em simbolismo sagrado.");
+                
+                content.innerHTML = `
+                    <h3 class="text-xl font-bold mb-4 border-b pb-2 text-[#C5A059]">Jornada Smart para: ${input}</h3>
+                    <div class="space-y-4 text-sm leading-relaxed">
+                        ${response}
+                    </div>
+                `;
+            } catch (e) {
+                content.innerHTML = "O destino está nublado no momento. Tente novamente em instantes.";
+            } finally {
+                loading.classList.add('hidden');
+                content.classList.remove('hidden');
+                btn.disabled = false;
+            }
+        }
+
+        // --- UI CORE ---
+
+        function showReligion(key) {
+            const data = religionsData[key];
+            document.querySelectorAll('button[id^="tab-"]').forEach(btn => {
+                btn.className = btn.id === `tab-${key}` ? 'tab-active pb-2 px-2 transition-all cursor-default' : 'tab-inactive pb-2 px-2 transition-all cursor-pointer';
+            });
+
+            const contentDiv = document.getElementById('religion-content');
+            contentDiv.innerHTML = `
+                <div class="fade-in">
+                    <div class="flex items-center gap-4 mb-6">
+                        <span class="text-4xl">${data.icon}</span>
+                        <div>
+                            <h4 class="text-2xl font-bold">${data.title}</h4>
+                            <span class="text-[#C5A059] text-sm uppercase tracking-widest font-bold">${data.subtitle}</span>
+                        </div>
+                    </div>
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <ul class="space-y-4">
+                            ${data.points.map(p => `<li class="flex gap-2"><span class="text-[#C5A059]">◈</span> ${p}</li>`).join('')}
+                        </ul>
+                        <div class="flex items-center justify-center bg-[#F5F1E8] rounded p-6 italic text-[#8D7B68] border border-[#E5E0D8]">
+                            "${data.quote}"
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // --- CHART JS ---
+        function initChart() {
+            const ctx = document.getElementById('thematicChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['Purificação', 'Provação', 'Revelação', 'Disciplina', 'Gestação'],
+                    datasets: [
+                        {
+                            label: 'Padrão Simbólico de 40',
+                            data: [90, 85, 95, 80, 70],
+                            borderColor: '#C5A059',
+                            backgroundColor: 'rgba(197, 160, 89, 0.2)',
+                            pointBackgroundColor: '#2C241B',
+                            borderWidth: 2
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        r: {
+                            grid: { color: '#E5E0D8' },
+                            angleLines: { color: '#E5E0D8' },
+                            pointLabels: { font: { family: "'Lato'", size: 10 } },
+                            ticks: { display: false }
+                        }
+                    },
+                    plugins: {
+                        legend: { labels: { font: { family: "'Cinzel'" } } }
+                    }
+                }
+            });
+        }
+
+        window.onload = () => {
+            showReligion('judaism');
+            initChart();
+        };
+
+        // Handle Enter key for Oracle
+        document.getElementById('oracleInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') askOracle();
+        });
+    </script>
+</body>
+</html>
